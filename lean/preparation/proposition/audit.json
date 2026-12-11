@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both equality cases at the lower bound are included. The pair with both sizes two is included as well.",
+      "clause": "part-sizes",
+      "conclusion": "For each pair the required assertion concerns the coefficient sequence of its own lacking polynomial.",
+      "definitions": "The first size belongs to the part containing the sink, and the second size belongs to the other part.",
+      "dependencies": "The universal statement uses the common size hypothesis printed before both items of Conjecture 13.",
+      "hypotheses": "Both sizes are at least two. Every integer satisfying this bound determines exactly one natural number.",
+      "nonvacuity": "The lower bounds admit the smallest pair with sizes two and arbitrarily large pairs.",
+      "quantifiers": "The proposition ranges universally over every ordered pair of admissible part sizes.",
+      "scope_and_credit": "Alofi and Dukes set these bounds in Conjecture 13 on page nine. The present clause carries them into its second item.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero grain count and the count one below the degree are included. The sink has no grain coordinate.",
+      "clause": "graph-and-stability",
+      "conclusion": "Each pair of assignments encodes exactly one stable labelled configuration of the graph with its chosen sink.",
+      "definitions": "The vertex degrees are the sizes of the opposite parts, so the two finite value types give exactly the stable grain ranges.",
+      "dependencies": "The finite function types supply the stable range and the vertex set used in the recurrence test and the lacking sum.",
+      "hypotheses": "The lower bound on the first size supplies the index zero used as the sink. Relabelling its part carries any chosen sink to that index and preserves all counts.",
+      "nonvacuity": "The configuration type contains the assignment with every grain count zero and the assignment with every count at its stable maximum.",
+      "quantifiers": "Grain counts are assigned to every vertex of the first part except the sink, and to every vertex of the second part.",
+      "scope_and_credit": "The stable range is given on page two. Page three of Alofi and Dukes specifies the labelled complete bipartite graph and its first vertex as sink.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sink row contributes to the outdegree test at every vertex in the second part. The first-part vertex test omits the sink itself.",
+      "clause": "recurrence",
+      "conclusion": "The indegree lower bound is equivalent to the outdegree being at most the grain count, because the indegree and outdegree add to the degree.",
+      "definitions": "A true entry directs the edge from the first part to the second part. A false entry directs it back. Each filter counts the edges leaving its indicated vertex.",
+      "dependencies": "The equivalence uses the indegree criterion of Definition 1, the existence characterization in Theorem 2 and the outdegree version in Proposition 4.",
+      "hypotheses": "Every edge has a direction, including each edge incident to the sink. Stability holds by construction of the configuration type.",
+      "nonvacuity": "At maximum stable counts the orientation from the sink to the second part and from the second part to the other vertices gives every non-sink vertex an incoming edge.",
+      "quantifiers": "For each stable configuration a single orientation must witness both universal vertex conditions simultaneously.",
+      "scope_and_credit": "Alofi and Dukes credit Chan, Marckert and Selig in Definition 1 and Theorem 2. The frozen target follows the threshold convention stated by Alofi and Dukes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex at its maximum stable count contributes zero. The sums run over vertices outside the sink.",
+      "clause": "total-lacking",
+      "conclusion": "For each recurrent configuration the resulting natural number is the exponent of its term in the lacking polynomial.",
+      "definitions": "The local lacking number is the stable maximum minus the grain count. The two finite sums split the vertices by their parts.",
+      "dependencies": "The term at a vertex uses the degree from the size of the opposite part and the same grain assignment as the recurrence predicate.",
+      "hypotheses": "Every count is strictly below its degree. The natural number subtractions therefore equal the ordinary nonnegative differences.",
+      "nonvacuity": "Maximum stable counts give total zero and form a recurrent configuration under the orientation already described.",
+      "quantifiers": "The total is computed for each configuration by summing over all and only the non-sink vertices.",
+      "scope_and_credit": "Definition 3 on page three is credited to Chan, Marckert and Selig. The frozen expression uses the lacking convention of Alofi and Dukes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every index above the degree has an empty subtype and coefficient zero. At degree zero the constant coefficient is still counted.",
+      "clause": "coefficient-count",
+      "conclusion": "The cardinality equals the coefficient of the corresponding monomial. Multiple compatible orientations give the same configuration member.",
+      "definitions": "Each configuration in the subtype contributes one monomial with its lacking number as exponent. The recurrence condition is a proposition on the configuration.",
+      "dependencies": "The coefficient uses the labelled configuration type, the common-orientation recurrence criterion and the sum of the non-sink lacking numbers.",
+      "hypotheses": "The coefficient count requires recurrence and the index equality together as specified by the generating function.",
+      "nonvacuity": "The maximal stable configuration is recurrent and is the unique configuration with total lacking zero, so the constant coefficient is one.",
+      "quantifiers": "At each natural index the coefficient ranges over the finite set of configurations having exactly that total lacking number.",
+      "scope_and_credit": "The generating function is Definition 3 on page three. Its index set is the set of recurrent configurations characterized in Theorem 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints and flat runs are allowed. At an endpoint the finite sequence omits comparisons on the corresponding outer side.",
+      "clause": "unimodality",
+      "conclusion": "A finite peak gives both Lean inequalities, including the tail. Conversely, taking the smaller of a Lean peak and the degree yields a peak for the finite sequence.",
+      "definitions": "Unimodality means weak increase to a peak followed by weak decrease. Lean compares the same coefficient function after extending it by zeros above the degree.",
+      "dependencies": "The equivalence uses the coefficient count, its finite support and nonnegativity. These properties suffice for the equivalence.",
+      "hypotheses": "The finite sequence runs through the degree and has nonnegative coefficients. At the first index of the zero tail the last coefficient is at least zero.",
+      "nonvacuity": "The polynomial has a constant coefficient of one, so the finite interval has at least one position. The inequalities impose a condition on the order of its coefficients.",
+      "quantifiers": "Each ordered pair of part sizes admits its own peak index. The adjacent inequalities hold for every index on the indicated side.",
+      "scope_and_credit": "Alofi and Dukes state unimodality separately in Conjecture 13 part two. Theorem 12 covers the families having a part of size two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d2765669c5666d7d4e9e0b4144e24a37eebdd029722e50c63a6d3e8755bb37ca",
+  "repository": "lean4human/L4H-20261211-012112-9259-UnimodalityOfCompleteBipartiteLackingPolynomials",
+  "reviewer_operation": "site-review-Q2pC7n0R7lVDD9ctYRiGZOvzWfedUqgOTR9iHJfn2-A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clause pairs account for both size bounds, the first-part sink and stable labelled assignments, existence of one full orientation satisfying every non-sink constraint, the total lacking number, its coefficient counts and the weak increase and decrease. Proposition 4 makes the outdegree encoding equivalent to the manuscript indegree condition. The finite support and nonnegative counts make the Lean comparison over all indices equivalent to the manuscript comparison through the degree. These clauses cover the complete second item of Alofi and Dukes’s Conjecture 13.",
+  "source_digest": "d62d23612b94dda1c6cc45e82d0a283d03531a3da6b9354715fc783632fa97aa",
+  "target_id": "proposition"
+}

@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $m,n\\ge 2$",
+      "id": "part-sizes",
+      "lean_fragment": "∀ m n : ℕ, 2 ≤ m → 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take disjoint labeled parts $A,B$ of the complete bipartite graph $K_{m,n}$ with $|A|=m$ and $|B|=n$. Fix a sink $s\\in A$. Write $d(v)$ for the degree of a vertex. A stable configuration $c$ assigns each non-sink vertex $v$ an integer with $0\\le c(v)<d(v)$.",
+      "id": "graph-and-stability",
+      "lean_fragment": "let Left : Type := {i : Fin m // 0 < i.val}\n    let Config : Type := (Left → Fin n) × (Fin n → Fin m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is stochastically recurrent if there is an orientation $O$ of all edges, including the edges at the sink, with $\\operatorname{in}_O(v)\\ge d(v)-c(v)$ for every $v\\ne s$. Here $\\operatorname{in}_O(v)$ counts edges directed into $v$.",
+      "id": "recurrence",
+      "lean_fragment": "let recurrent : Config → Prop := fun c =>\n      ∃ orient : Fin m → Fin n → Bool,\n        (∀ i : Left,\n          (Finset.univ.filter (fun j : Fin n => orient i.val j = true)).card ≤\n            (c.1 i).val) ∧\n        (∀ j : Fin n,\n          (Finset.univ.filter (fun i : Fin m => orient i j = false)).card ≤\n            (c.2 j).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each recurrent configuration put $\\ell(c)=\\sum_{v\\ne s}(d(v)-c(v)-1)$.",
+      "id": "total-lacking",
+      "lean_fragment": "let lacking : Config → ℕ := fun c =>\n      (Finset.univ.sum (fun i : Left => n - (c.1 i).val - 1)) +\n        (Finset.univ.sum (fun j : Fin n => m - (c.2 j).val - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The lacking polynomial $L_{m,n}(x)=\\sum_{c\\in\\operatorname{Sto}(K_{m,n})}x^{\\ell(c)}$ counts each recurrent configuration once, regardless of how many orientations witness recurrence.",
+      "id": "coefficient-count",
+      "lean_fragment": "let coeff : ℕ → ℕ := fun k =>\n      Nat.card {c : Config // recurrent c ∧ lacking c = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "More precisely, there is an integer $p$ with $0\\le p\\le D$ such that\n\n$$\na_k\\le a_{k+1}\\quad(0\\le k<p),\n\\qquad\na_k\\ge a_{k+1}\\quad(p\\le k<D).\n$$\n\nBoth inequalities are weak, and the peak may be at either endpoint.",
+      "id": "unimodality",
+      "lean_fragment": "∃ peak : ℕ,\n      (∀ k : ℕ, k < peak → coeff k ≤ coeff (k + 1)) ∧\n      (∀ k : ℕ, peak ≤ k → coeff (k + 1) ≤ coeff k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-be73658fcef2db69c5c75e9167ae9d4f0d43aa9a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states the general unimodality conjecture for complete bipartite graphs whose two parts each contain at least two vertices. It counts configurations using the orientation criterion for stochastic recurrence and compares successive coefficients.",
+      "credit": "Amal Alofi and Mark Dukes state the conjecture in the second part of Conjecture 13 and prove log-concavity for the two families in which a part has size two. They credit Y. Chan, J.-F. Marckert and T. Selig for the recurrence criterion and the lacking polynomial.",
+      "motivation": "The lacking polynomial groups stochastically recurrent sandpile configurations by the total grains missing from their maximal stable configuration. Unimodality asks whether these counts rise weakly to a peak and then fall weakly.",
+      "statement": "For every pair of integers $m,n\\ge 2$, let $D=\\deg L_{m,n}$ and write $L_{m,n}(x)=\\sum_{k=0}^{D} a_kx^k$. Prove that the coefficient sequence is unimodal. More precisely, there is an integer $p$ with $0\\le p\\le D$ such that\n\n$$\na_k\\le a_{k+1}\\quad(0\\le k<p),\n\\qquad\na_k\\ge a_{k+1}\\quad(p\\le k<D).\n$$\n\nBoth inequalities are weak, and the peak may be at either endpoint.",
+      "title": "Alofi and Dukes’s conjecture on unimodality of the complete bipartite lacking polynomial"
+    },
+    "zh": {
+      "contribution": "Lean 命题陈述两部各至少有两个顶点的完全二部图的一般单峰性猜想。它用定向判据识别随机复发配置，按总亏缺计数，再比较相邻系数。",
+      "credit": "Amal Alofi 与 Mark Dukes 在猜想十三第二项提出该猜想，并证明任一部大小为二时的系数对数凹性。他们将随机复发判据和亏缺多项式归功于 Y. Chan、J.-F. Marckert 和 T. Selig。",
+      "motivation": "亏缺多项式按每个随机复发沙堆配置相对最大稳定配置所缺的总粒数进行计数。单峰性问这些计数是否先弱增至一个峰值，再弱减。",
+      "statement": "对每对整数 $m,n\\ge 2$，令 $D=\\deg L_{m,n}$，并写 $L_{m,n}(x)=\\sum_{k=0}^{D} a_kx^k$。证明其系数序列具有单峰性。具体地说，存在整数 $p$，满足 $0\\le p\\le D$，使得\n\n$$\na_k\\le a_{k+1}\\quad(0\\le k<p),\n\\qquad\na_k\\ge a_{k+1}\\quad(p\\le k<D).\n$$\n\n两处均为弱不等式，峰值可以位于任一端点。",
+      "title": "Alofi 与 Dukes 关于完全二部图亏缺多项式系数单峰性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-012112-9259-UnimodalityOfCompleteBipartiteLackingPolynomials",
+  "review_scope": {
+    "boundary_cases": "The target includes both cases with a part of size two, as well as equal sizes, flat runs and endpoint peaks. Coefficients beyond the degree are zero.",
+    "correspondence": {
+      "conclusion": "For each fixed pair of part sizes there is a coefficient index up to which adjacent counts weakly increase and after which they weakly decrease.",
+      "correspondence": "The Boolean matrix encodes all edge orientations, the degree identity converts the indegree test into Proposition 4, and finite subtype cardinalities give the polynomial coefficients. Extending by zeros preserves the asserted unimodality.",
+      "definitions": "The target uses stable labelled grain assignments, a compatible orientation of the whole graph and the total of the vertex lacking numbers from Definition 3.",
+      "hypotheses": "Both part sizes are at least two and the sink is fixed in the first part. Grain values lie below their respective degrees. One orientation serves every non-sink vertex.",
+      "reviewer": "site-review-Q2pC7n0R7lVDD9ctYRiGZOvzWfedUqgOTR9iHJfn2-A",
+      "scope": "The statement covers all admissible part sizes and records part two of the conjecture. The first item asks for log-concavity. Question 6 compares the total number of recurrent states with half the total number of stable states.",
+      "source_statement": "The second item of Conjecture 13 on page nine of Alofi and Dukes asks for unimodality of the lacking polynomial coefficients for both part sizes at least two."
+    },
+    "dependencies": "The reading uses Definition 1, Theorem 2, Definition 3 and Proposition 4. The target expresses their finite combinatorial objects using Mathlib.",
+    "domains": "The two part sizes, stable grain counts, exponents and peak index are natural numbers. These represent exactly the nonnegative integer ranges used in the manuscript.",
+    "nonvacuity": "Direct the sink edges from the sink and the remaining edges from the second part to the first. This witnesses recurrence at maximum stable counts, giving constant coefficient one.",
+    "preparer": "site-publication-be73658fcef2db69c5c75e9167ae9d4f0d43aa9a",
+    "reviewer": "site-review-Q2pC7n0R7lVDD9ctYRiGZOvzWfedUqgOTR9iHJfn2-A",
+    "source_sha256": "d62d23612b94dda1c6cc45e82d0a283d03531a3da6b9354715fc783632fa97aa",
+    "target_digest": "9360046a423ccab7e078547a8fb69b19fe1d5386d20d39df7b7d652a090b80b4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amal Alofi",
+      "Mark Dukes"
+    ],
+    "locator": "Page 9, the second part of Conjecture 13. The model and polynomial are defined on pages 2 and 3.",
+    "path": "README.md",
+    "prior_credit": "Alofi and Dukes posed the unimodality conjecture and proved log-concavity for the two families with a part of size two. They attribute the compatibility criterion and the lacking polynomial to Chan, Marckert, and Selig.",
+    "revision": "be73658fcef2db69c5c75e9167ae9d4f0d43aa9a",
+    "sha256": "d62d23612b94dda1c6cc45e82d0a283d03531a3da6b9354715fc783632fa97aa"
+  },
+  "source_digest": "d62d23612b94dda1c6cc45e82d0a283d03531a3da6b9354715fc783632fa97aa",
+  "sources": {
+    "README.md": {
+      "sha256": "d62d23612b94dda1c6cc45e82d0a283d03531a3da6b9354715fc783632fa97aa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ m n : ℕ, 2 ≤ m → 2 ≤ n →\n    let Left : Type := {i : Fin m // 0 < i.val}\n    let Config : Type := (Left → Fin n) × (Fin n → Fin m)\n    let recurrent : Config → Prop := fun c =>\n      ∃ orient : Fin m → Fin n → Bool,\n        (∀ i : Left,\n          (Finset.univ.filter (fun j : Fin n => orient i.val j = true)).card ≤\n            (c.1 i).val) ∧\n        (∀ j : Fin n,\n          (Finset.univ.filter (fun i : Fin m => orient i j = false)).card ≤\n            (c.2 j).val)\n    let lacking : Config → ℕ := fun c =>\n      (Finset.univ.sum (fun i : Left => n - (c.1 i).val - 1)) +\n        (Finset.univ.sum (fun j : Fin n => m - (c.2 j).val - 1))\n    let coeff : ℕ → ℕ := fun k =>\n      Nat.card {c : Config // recurrent c ∧ lacking c = k}\n    ∃ peak : ℕ,\n      (∀ k : ℕ, k < peak → coeff k ≤ coeff (k + 1)) ∧\n      (∀ k : ℕ, peak ≤ k → coeff (k + 1) ≤ coeff k)\n",
+    "state": "preparing",
+    "target_digest": "9360046a423ccab7e078547a8fb69b19fe1d5386d20d39df7b7d652a090b80b4"
+  },
+  "target_id": "proposition"
+}

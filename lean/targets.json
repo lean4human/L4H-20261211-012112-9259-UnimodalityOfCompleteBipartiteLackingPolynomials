@@ -24,6 +24,30 @@
           "value": "单峰性将说明，在猜想涵盖的每个完全二部图上，随机复发配置按总亏缺粒数分组后的计数具有单峰形状，且允许多个相邻组并列达到最大值。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes both cases with a part of size two, as well as equal sizes, flat runs and endpoint peaks. Coefficients beyond the degree are zero.",
+        "correspondence": {
+          "conclusion": "For each fixed pair of part sizes there is a coefficient index up to which adjacent counts weakly increase and after which they weakly decrease.",
+          "correspondence": "The Boolean matrix encodes all edge orientations, the degree identity converts the indegree test into Proposition 4, and finite subtype cardinalities give the polynomial coefficients. Extending by zeros preserves the asserted unimodality.",
+          "definitions": "The target uses stable labelled grain assignments, a compatible orientation of the whole graph and the total of the vertex lacking numbers from Definition 3.",
+          "hypotheses": "Both part sizes are at least two and the sink is fixed in the first part. Grain values lie below their respective degrees. One orientation serves every non-sink vertex.",
+          "reviewer": "site-review-Q2pC7n0R7lVDD9ctYRiGZOvzWfedUqgOTR9iHJfn2-A",
+          "scope": "The statement covers all admissible part sizes and records part two of the conjecture. The first item asks for log-concavity. Question 6 compares the total number of recurrent states with half the total number of stable states.",
+          "source_statement": "The second item of Conjecture 13 on page nine of Alofi and Dukes asks for unimodality of the lacking polynomial coefficients for both part sizes at least two."
+        },
+        "dependencies": "The reading uses Definition 1, Theorem 2, Definition 3 and Proposition 4. The target expresses their finite combinatorial objects using Mathlib.",
+        "domains": "The two part sizes, stable grain counts, exponents and peak index are natural numbers. These represent exactly the nonnegative integer ranges used in the manuscript.",
+        "evidence": {
+          "audit_sha256": "f3af53481b4e258c284e15d2340899710d67cbd717f258b3a34d2a4be02f0dea",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d2765669c5666d7d4e9e0b4144e24a37eebdd029722e50c63a6d3e8755bb37ca"
+        },
+        "nonvacuity": "Direct the sink edges from the sink and the remaining edges from the second part to the first. This witnesses recurrence at maximum stable counts, giving constant coefficient one.",
+        "preparer": "site-publication-be73658fcef2db69c5c75e9167ae9d4f0d43aa9a",
+        "reviewer": "site-review-Q2pC7n0R7lVDD9ctYRiGZOvzWfedUqgOTR9iHJfn2-A",
+        "source_sha256": "d62d23612b94dda1c6cc45e82d0a283d03531a3da6b9354715fc783632fa97aa",
+        "target_digest": "9360046a423ccab7e078547a8fb69b19fe1d5386d20d39df7b7d652a090b80b4"
+      },
       "source": {
         "authors": [
           "Amal Alofi",
@@ -35,7 +59,7 @@
         "revision": "be73658fcef2db69c5c75e9167ae9d4f0d43aa9a",
         "sha256": "d62d23612b94dda1c6cc45e82d0a283d03531a3da6b9354715fc783632fa97aa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9360046a423ccab7e078547a8fb69b19fe1d5386d20d39df7b7d652a090b80b4"
     }
   }
