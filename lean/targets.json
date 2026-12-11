@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-012112-9259-UnimodalityOfCompleteBipartiteLackingPolynomials",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $m,n\\ge 2$, let $D=\\deg L_{m,n}$ and write $L_{m,n}(x)=\\sum_{k=0}^{D} a_kx^k$. Prove that the coefficient sequence is unimodal. More precisely, there is an integer $p$ with $0\\le p\\le D$ such that\n\n$$\na_k\\le a_{k+1}\\quad(0\\le k<p),\n\\qquad\na_k\\ge a_{k+1}\\quad(p\\le k<D).\n$$\n\nBoth inequalities are weak, and the peak may be at either endpoint.",
+          "title": "Alofi and Dukes’s conjecture on unimodality of the complete bipartite lacking polynomial",
+          "value": "Unimodality would show that the distribution of total lacking grains among recurrent configurations has a single peak, allowing a plateau at the maximum, for every complete bipartite graph in the conjecture."
+        },
+        "zh": {
+          "statement": "对每对整数 $m,n\\ge 2$，令 $D=\\deg L_{m,n}$，并写 $L_{m,n}(x)=\\sum_{k=0}^{D} a_kx^k$。证明其系数序列具有单峰性。具体地说，存在整数 $p$，满足 $0\\le p\\le D$，使得\n\n$$\na_k\\le a_{k+1}\\quad(0\\le k<p),\n\\qquad\na_k\\ge a_{k+1}\\quad(p\\le k<D).\n$$\n\n两处均为弱不等式，峰值可以位于任一端点。",
+          "title": "Alofi 与 Dukes 关于完全二部图亏缺多项式系数单峰性的猜想",
+          "value": "单峰性将说明，在猜想涵盖的每个完全二部图上，随机复发配置按总亏缺粒数分组后的计数具有单峰形状，且允许多个相邻组并列达到最大值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Amal Alofi",
+          "Mark Dukes"
+        ],
+        "locator": "Page 9, the second part of Conjecture 13. The model and polynomial are defined on pages 2 and 3.",
+        "path": "README.md",
+        "prior_credit": "Alofi and Dukes posed the unimodality conjecture and proved log-concavity for the two families with a part of size two. They attribute the compatibility criterion and the lacking polynomial to Chan, Marckert, and Selig.",
+        "revision": "be73658fcef2db69c5c75e9167ae9d4f0d43aa9a",
+        "sha256": "d62d23612b94dda1c6cc45e82d0a283d03531a3da6b9354715fc783632fa97aa"
+      },
+      "state": "preparing",
+      "target_digest": "9360046a423ccab7e078547a8fb69b19fe1d5386d20d39df7b7d652a090b80b4"
+    }
+  }
 }
